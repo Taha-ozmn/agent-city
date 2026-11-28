@@ -1,0 +1,47 @@
+{
+  "name": "agent-city",
+  "version": "0.2.0",
+  "description": "Watch your AI coding agent work inside a living 3D city built from your repo. One command: npx agent-city",
+  "scripts": {
+    "start": "node bin/agent-city.js",
+    "demo": "node bin/agent-city.js --demo"
+  },
+  "keywords": [
+    "claude-code",
+    "ai-agent",
+    "visualization",
+    "threejs",
+    "3d",
+    "codebase",
+    "developer-tools",
+    "cursor",
+    "codex"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "three": "^0.187.0"
+  },
+  "type": "module",
+  "bin": {
+    "agent-city": "bin/agent-city.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "public",
+    "Agent City.command",
+    "Agent City.bat"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Taha-ozmn/agent-city.git"
+  },
+  "homepage": "https://github.com/Taha-ozmn/agent-city#readme",
+  "bugs": {
+    "url": "https://github.com/Taha-ozmn/agent-city/issues"
+  },
+  "author": "ozmnsoftware"
+}
