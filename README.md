@@ -7,7 +7,11 @@
 Folders become districts. Files become skyscrapers. Your agent is a little robot hopping across the rooftops —
 reading, editing, running commands — and when the tests pass, the whole city lights up with fireworks.
 
-<!-- DEMO VIDEO: drag agent-city-promo-github.mp4 here in the GitHub editor -->
+
+
+https://github.com/user-attachments/assets/b6910ce2-b2fb-4d4d-bac9-747ac1b91849
+
+
 
 **▶ Watch the 50-second demo below — then try it in one command:**
 
