@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Agent City</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='4' y='12' width='6' height='16' fill='%2322d3ee'/><rect x='13' y='4' width='6' height='24' fill='%23f472b6'/><rect x='22' y='16' width='6' height='12' fill='%23a3e635'/></svg>" />
+  <link rel="stylesheet" href="/style.css" />
+  <script type="importmap">
+    { "imports": { "three": "/vendor/three/build/three.module.js", "three/addons/": "/vendor/three/examples/jsm/" } }
+  </script>
+</head>
+<body>
+  <canvas id="scene"></canvas>
+  <div id="labels"></div>
+
+  <div id="hud">
+    <header class="panel brand">
+      <div class="logo"><span class="b1"></span><span class="b2"></span><span class="b3"></span></div>
+      <div>
+        <h1>AGENT CITY</h1>
+        <div class="sub"><span id="repo">…</span> · <span id="count">0</span> buildings</div>
+      </div>
+      <div id="status" class="status"><i></i><span>connecting</span></div>
+      <button id="switch" title="Open another project">⇄</button>
+    </header>
+
+    <section class="panel stats">
+      <div><b id="s-read">0</b><span>reads</span></div>
+      <div><b id="s-edit">0</b><span>edits</span></div>
+      <div><b id="s-cmd">0</b><span>commands</span></div>
+      <div><b id="s-tok">0</b><span>tokens</span></div>
+      <div><b id="s-time">0:00</b><span>session</span></div>
+    </section>
+
+    <section class="panel feed"><ul id="feed"></ul></section>
+
+    <footer class="keys">
+      <span><kbd>K</kbd> console</span><span><kbd>C</kbd> cinematic</span><span><kbd>F</kbd> follow</span><span><kbd>H</kbd> hide UI</span><span><kbd>R</kbd> reset</span>
+    </footer>
+  </div>
+
+  <aside id="console" class="panel">
+    <header>
+      <div class="c-title"><i id="c-dot"></i>CLAUDE CODE</div>
+      <span id="c-session"></span>
+      <span class="grow"></span>
+      <button id="c-new" class="ghost" title="Start a new session">New</button>
+      <button id="c-collapse" class="ghost" title="Hide console (K)">⟩</button>
+    </header>
+    <div id="c-log">
+      <div class="c-hello">
+        <b>Command your city.</b>
+        <p>Tell Claude what to build — then watch it work across the rooftops.</p>
+        <p class="dim">Click a building to inspect it · double-click to fly there</p>
+        <div class="c-chips" id="c-starters"></div>
+      </div>
+    </div>
+    <div id="c-file" hidden></div>
+    <form id="c-form" autocomplete="off">
+      <textarea id="c-input" rows="2" placeholder="Tell Claude what to do…   ⏎ send · ⇧⏎ new line"></textarea>
+      <div class="c-row">
+        <select id="c-mode" title="What Claude is allowed to do">
+          <option value="plan">🔍 Plan · read-only</option>
+          <option value="acceptEdits" selected>✏️ Edit files</option>
+          <option value="bypassPermissions">⚡ Full auto (runs commands)</option>
+        </select>
+        <span class="grow"></span>
+        <button type="button" id="c-stop" hidden>■ Stop</button>
+        <button type="submit" id="c-send">Send ⏎</button>
+      </div>
+    </form>
+  </aside>
+  <button id="c-open" title="Open console (K)">⟨ CLAUDE</button>
+
+  <div id="picker" hidden>
+    <div class="pk panel">
+      <div class="pk-head">
+        <div class="logo"><span class="b1"></span><span class="b2"></span><span class="b3"></span></div>
+        <div><h1>AGENT CITY</h1><div class="sub">Pick a project. It becomes a city — and Claude moves in.</div></div>
+      </div>
+      <div id="pk-claude" class="pk-note"></div>
+      <div class="pk-label">Recent Claude Code projects</div>
+      <div id="pk-list"><div class="dim pk-none">Loading…</div></div>
+      <div class="pk-label">Or open any folder</div>
+      <form id="pk-form" autocomplete="off"><input id="pk-path" spellcheck="false" /><button type="submit">Open city →</button></form>
+      <div id="pk-tip" class="dim pk-tip"></div>
+      <label class="pk-demo"><input type="checkbox" id="pk-demo" /> Demo mode — a simulated agent, no Claude needed</label>
+      <div id="pk-err" class="m-err" hidden></div>
+    </div>
+  </div>
+
+  <div id="banner"></div>
+  <div id="tooltip"></div>
+  <div id="watermark">npx agent-city</div>
+  <div id="empty" class="panel">
+    <h2>Your city is ready</h2>
+    <p>Tell Claude what to do in the <b>console</b> — or run Claude Code in a terminal.</p>
+    <p class="dim">Any file change, from any editor or agent, lights up its building.</p>
+  </div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
